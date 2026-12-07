@@ -1,0 +1,3 @@
+No. Challenge Difficulty Date Language Platform Name Completed
+
+1 Java Stdin and Stdout 1 12/7/2026 HackerRank Completed
