@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To Do Application</title>
+</head>
+<style>
+    body { 
+        font-family: Arial, sans-serif;
+        background-color: white;
+    }
+
+    .container {
+        max-width: 450px;
+        margin: 50px auto;
+        padding: 20px;
+        background-color: aliceblue;
+        border: 1px solid grey;
+        border-radius: 8px;
+    }
+
+    h1 { 
+        text-align: center;
+    }
+
+    input[type="text"] {
+        padding: 8px;
+        width: 65%;
+    }
+
+    button {
+        padding: 8px;
+        background-color: blue;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    ul { 
+        padding: 0;
+    }
+
+    li {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        gap: 10px
+    }
+</style>
+<body>
+    <div class="container">
+        <h1>To-Do List</h1>
+
+        <form id="taskForm">
+            <input type="text" id="taskInput" aria-label="New task"
+                   placeholder="Enter a task (max 25 characters)">
+            <button type="submit">Add Task</button>
+        </form>
+
+        <p id="message" role="status"></p>
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        // Array used to store all tasks.
+        let tasks = [];
+
+        // Get HTML elements from the DOM.
+        const taskForm = document.getElementById("taskForm");
+        const taskInput = document.getElementById("taskInput");
+        const taskList = document.getElementById("taskList");
+        const message = document.getElementById("message");
+
+        // Listen for the form submission.
+        taskForm.addEventListener("submit", addTask);
+
+        function addTask(event) {
+            event.preventDefault();
+            let task = taskInput.value.trim();
+
+            if (task === "") {
+                showMessage("Please enter a task.", "red");
+                return;
+            }
+
+            if (task.length > 25) {
+                showMessage("Task must not exceed 25 characters.", "red");
+                return;
+            }
+
+            tasks.push({ name: task, completed: false });
+
+            taskInput.value = "";
+            displayTasks();
+            showMessage("Task added successfully!", "green");
+        }
+
+        function displayTasks() {
+            taskList.innerHTML = "";
+
+            for (let i = 0; i < tasks.length; i++) {
+                const li = document.createElement("li");
+                const checkbox = document.createElement("input");
+                const taskText = document.createElement("span");
+                const deleteButton = document.createElement("button");
+
+                checkbox.type = "checkbox";
+                checkbox.checked = tasks[i].completed;
+                checkbox.setAttribute("aria-label", "Complete " + tasks[i].name);
+
+                taskText.textContent = tasks[i].name;
+
+                if (tasks[i].completed) {
+                    taskText.classList.add("completed");
+                }
+
+                checkbox.addEventListener("change", function () {
+                    completeTask(i);
+                });
+
+                deleteButton.textContent = "Delete";
+                deleteButton.classList.add("delete");
+
+                deleteButton.addEventListener("click", function () {
+                    deleteTask(i);
+                });
+
+                li.appendChild(checkbox);
+                li.appendChild(taskText);
+                li.appendChild(deleteButton);
+                taskList.appendChild(li);
+            }
+        }
+
+        function completeTask(index) {
+            tasks[index].completed = !tasks[index].completed;
+            displayTasks();
+
+            if (tasks[index].completed) {
+                showMessage("Task completed!", "green");
+            } else {
+                showMessage("Task marked as incomplete.", "green");
+            }
+        }
+
+        function deleteTask(index) {
+            tasks.splice(index, 1);
+            displayTasks();
+            showMessage("Task deleted successfully!", "green");
+        }
+
+        function showMessage(text, color) {
+            message.textContent = text;
+            message.style.color = color;
+        }
+    </script>
+</body>
+</html>
