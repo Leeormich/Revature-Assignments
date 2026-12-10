@@ -3,3 +3,4 @@ function countVowels(input){
 }
 
 console.log(`The number of vowels in onomonopia is: ${countVowels("onomonopia")}`);
+
