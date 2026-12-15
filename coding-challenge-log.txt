@@ -5,3 +5,5 @@ No. Challenge Difficulty Date Language Platform Name Completed
 3 Java Stdin and Stdout 2 12/9/2026 HackerRank Completed
 4 Java Java Output Formating 12/10/2026 HackerRank Completed
 5 Java Two Sum 12/11/2026 LeetCode Completed
+6 Java Palidnrome Number 12/14/2026 LeetCode Completed
+7 Java Count Subarrays of Length Three With a Condition 12/15/2023 LeetCode Completed
