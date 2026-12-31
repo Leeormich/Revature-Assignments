@@ -7,3 +7,7 @@ No. Challenge Difficulty Date Language Platform Name Completed
 5 Java Two Sum 12/11/2026 LeetCode Completed
 6 Java Palidnrome Number 12/14/2026 LeetCode Completed
 7 Java Count Subarrays of Length Three With a Condition 12/15/2023 LeetCode Completed
+8 Java Valid Parentheses 12/16/2026 LeetCode Completed
+9 Java Best Time to Buy and Sell Stock 12/17/2026 LeetCode Completed
+10 Java Longest Substring Without Repeating Characters 12/18/2026 LeetCode Completed
+11 Java Subarray Sum Equals K 12/21/2026 LeetCode Completed
